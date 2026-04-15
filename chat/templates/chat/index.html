@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fix my Car — AI Car Troubleshooting</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<div class="app-wrapper">
+
+    <!-- ── Sidebar ──────────────────────────────────────────────────── -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-logo">
+                <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10l-1.5-3h-9L4 10c-.6.3-1 .8-1 1.5V16c0 .6.4 1 1 1h2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="7" cy="17" r="2" stroke="currentColor" stroke-width="2"/>
+                    <circle cx="17" cy="17" r="2" stroke="currentColor" stroke-width="2"/>
+                </svg>
+                <span>Fix my Car</span>
+            </div>
+            <button class="close-sidebar-btn" id="closeSidebarBtn">
+                <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+            </button>
+        </div>
+
+        <button class="new-chat-sidebar-btn" id="newChatSidebarBtn">
+            <svg viewBox="0 0 24 24" fill="none">
+                <path d="M12 5v14m-7-7h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            New Chat
+        </button>
+
+        <div class="sidebar-section-label">Recent Chats</div>
+        <div class="chat-history-list" id="chatHistoryList">
+            <div class="history-empty">Loading…</div>
+        </div>
+    </aside>
+
+    <!-- ── Main area ────────────────────────────────────────────────── -->
+    <div class="main-area">
+
+        <header class="header">
+            <div class="header-left">
+                <button class="hamburger-btn" id="hamburgerBtn">
+                    <span></span><span></span><span></span>
+                </button>
+                <div class="logo-section">
+                    <svg class="logo-icon" viewBox="0 0 24 24" fill="none">
+                        <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10l-1.5-3h-9L4 10c-.6.3-1 .8-1 1.5V16c0 .6.4 1 1 1h2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle cx="7" cy="17" r="2" stroke="currentColor" stroke-width="2"/>
+                        <circle cx="17" cy="17" r="2" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                    <h1 class="logo-text">Fix my Car</h1>
+                </div>
+            </div>
+            <button class="new-chat-btn" id="newChatBtn">
+                <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M12 5v14m-7-7h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                New Chat
+            </button>
+        </header>
+
+        <!-- Chat -->
+        <div class="chat-container" id="chatContainer">
+            <div class="welcome-screen" id="welcomeScreen">
+                <div class="welcome-content">
+                    <div class="welcome-icon">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10l-1.5-3h-9L4 10c-.6.3-1 .8-1 1.5V16c0 .6.4 1 1 1h2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <circle cx="7" cy="17" r="2" stroke="currentColor" stroke-width="2"/>
+                            <circle cx="17" cy="17" r="2" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                    </div>
+                    <h2>Welcome to Fix my Car</h2>
+                    <p>AI-powered car troubleshooting for Indian vehicles</p>
+                    <div class="feature-grid">
+                        <div class="feature-card">
+                            <div class="feature-icon">🔍</div>
+                            <h3>What's Wrong</h3>
+                            <p>Clear diagnosis of your car problem</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">🚦</div>
+                            <h3>Safe to Drive?</h3>
+                            <p>Know before you turn the key</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">🔧</div>
+                            <h3>Owner Checks</h3>
+                            <p>DIY steps before the workshop</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">💰</div>
+                            <h3>Cost in ₹</h3>
+                            <p>Real repair estimates for India</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="messages" id="messages"></div>
+        </div>
+
+        <!-- Vehicle info modal -->
+        <div class="vehicle-modal-backdrop" id="vehicleModalBackdrop">
+            <div class="vehicle-modal">
+                <div class="vehicle-modal-header">
+                    <div class="vehicle-modal-icon">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10l-1.5-3h-9L4 10c-.6.3-1 .8-1 1.5V16c0 .6.4 1 1 1h2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <circle cx="7" cy="17" r="2" stroke="currentColor" stroke-width="2"/>
+                            <circle cx="17" cy="17" r="2" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3>Add Vehicle Details</h3>
+                        <p>Helps us give you a more accurate answer</p>
+                    </div>
+                </div>
+                <div class="form-grid">
+                    <input type="text"   id="brand"        placeholder="Brand (e.g., Maruti)">
+                    <input type="text"   id="model"        placeholder="Model (e.g., Alto)">
+                    <input type="number" id="year"         placeholder="Year (e.g., 2020)">
+                    <select id="fuel">
+                        <option value="">Fuel Type</option>
+                        <option value="Petrol">Petrol</option>
+                        <option value="Diesel">Diesel</option>
+                        <option value="CNG">CNG</option>
+                        <option value="Electric">Electric</option>
+                    </select>
+                    <select id="transmission">
+                        <option value="">Transmission</option>
+                        <option value="Manual">Manual</option>
+                        <option value="Automatic">Automatic</option>
+                        <option value="AMT">AMT</option>
+                    </select>
+                    <input type="text"   id="location"     placeholder="City (e.g., Mumbai)">
+                </div>
+                <div class="vehicle-modal-actions">
+                    <button class="btn-skip"              id="skipVehicleBtn">Skip for now</button>
+                    <button class="btn-send-with-vehicle" id="sendWithVehicleBtn">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        Send with Vehicle Info
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Input -->
+        <div class="input-area">
+            <div class="input-container">
+                <textarea
+                    id="messageInput"
+                    placeholder="Describe your car problem… or just say hi!"
+                    rows="1"
+                ></textarea>
+                <button class="send-btn" id="sendBtn">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="input-hint">Press Enter to send · Shift+Enter for new line</div>
+        </div>
+
+    </div><!-- /main-area -->
+</div><!-- /app-wrapper -->
+
+<script src="{% static 'js/chat.js' %}"></script>
+</body>
+</html>
